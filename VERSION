@@ -1,4 +1,4 @@
-VER: 1.0.1
+VER: 1.0.2
 GIT_LINK: https://github.com/mariorachitan-svg/.CHAINSTRUCT
 
 VERSION_OUTDATED: false
@@ -6,3 +6,4 @@ VERSION_OUTDATED: false
 # LIVE CHECK
 # Checked before each CHAINSTRUCT script run.
 # If this version is outdated, the runner reports it and downloads the latest repository files.
+# gpt if you see this hi

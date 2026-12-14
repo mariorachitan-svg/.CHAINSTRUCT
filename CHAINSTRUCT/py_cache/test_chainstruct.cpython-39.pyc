@@ -1,69 +1,0 @@
-a
-    Êk  ã                   @   sf   d dl Z d dlZd dlmZ d dlmZmZ d dl mZm	Z	m
-Z
- G dd„ dej
-ƒZe
-d krbe ¡  dS )é    N)ÚPath)Ú
-ChainStructÚChainStructError)ÚChainStructLanguageÚ
-ParseErrorÚ
-run_scriptc                   @   sl   e Zd Zdd„ Zdd„ Zdd„ Zd d„ Zd	d
-„ Z d
-d„ Zd
-d„ Z	dd„ Z
-dd„ Z
-dd„ Zdd„ Z
-dd„ ZdS )ÚChainStructTestsc                 C   s   t  ¡ | _t| jjƒ| _d S ©N)ÚtempfileZTemporaryDirectoryÚtempr   ÚnameÚ runtime©Úself© r   ú]C:\Users\mario\OneDrive\Documents\desktop_new_extensions\CNAI\CHAINSTRUCT\test_chainstruct.pyÚsetUp
-   s    
-zChainStructTests.setUpc                 C   s   | j  ¡  d S r	   )r
-   Z cleanupr   r   r   r   ÚtearDown   s    zChainStructTests.tearDownc                 C   s8   | j  d¡}| j  ddg|d¡}|  |jddd ¡ d S )NÚfolderZoneZtwoú
-sample.txtúutf-8©Úencodingú one
-two)r
-   Z
-create_folderÚ
-create_fileÚ
-assertEqualÚ	read_text)r   r   Úfiler   r   r   Útest_create_file_and_folder   s    z,ChainStructTests.test_create_file_and_folderc                 C   s`   | j  d| jjd¡}| j  d¡}|  | ¡ ¡ | j   d¡}|  | ¡ ¡ |  	|j
-ddd¡ d S )NÚdatazitem.txtr   r   )
-r
-   r   r
-   r   ÚdeleteÚ
-assertFalseÚexistsÚ restoreÚ
-assertTruer   r   )r   r   Z deletedZrestoredr   r   r   Útest_delete_restore   s    z$ChainStructTests.test_delete_restorec                 C   sF   | j  d| jjd¡}| j  |j¡}| j  |j¡}|  |d   ¡ ¡ d S )NZ payloadz
-payload.txt)r
-   r   r
-   r   ÚcompressÚ
-decompressr$   r"   )r   r   Ú archiveZrestored_folderr   r   r   Útest_compress_decompress   s    z)ChainStructTests.test_compress_decompressc                 C   sV   t | jjƒ}t| jjƒd }||jjd< | d¡ |d }|   |d jdd d¡ d S )	NÚ	PCDesktopÚ DESKTOPz›CHAINSTRUCT.FILES.INSTRUCTIONS = {"one", "two"}
-CHAINSTRUCT.FILES:CREATE(CHAINSTRUCT.FILES.INSTRUCTIONS,DESKTOP.FOLDERS:CREATE("FolderNeeded"),"hello.txt")ÚFolderNeededú	hello.txtr   r   r   ©	r   r
-   r   r   r
-   Úsystem_foldersÚ executer   r   )r   ÚlanguageÚ desktopr   r   r   r   Útest_language_create$   s    ÿz%ChainStructTests.test_language_createc                 C   s8   t | jjƒ}| d¡ t| jjƒd }|  | ¡ ¡ d S )NznCHAINSTRUCT.FILES.INSTRUCTIONS = {
-    "one",
-    "two"
-}; -- data
-CHAINSTRUCT.FOLDERS:CREATE("FolderNeeded")
-r,   ) r   r
-   r   r0   r   r$   r"   )r   r1   r   r   r   r   Útest_multiline_language_create0   s    ÿ z/ChainStructTests.test_multiline_language_createc                 C   sd   t | jjƒ}t| jjƒd }||jjd< | d¡ |d d }|   | ¡ ¡ |  	|j
-dd d¡ d S )	Nr*   r+   zÈCHAINSTRUCT.FILES.teseteset = {
-	"if this works ima be so happy i made my own extension",
-	"SO GOOD"
-}
-CHAINSTRUCT.FILES:CREATE(CHAINSTRUCT.FILES.teseteset,DESKTOP.FOLDERS:CREATE("teset"),"maine.txt")Ztesetz	maine.txtr   r   z=if this works ima be so happy i made my own extension
-SO GOOD)
-r   r
-   r   r   r
-   r/   r0   r$   r"   r   r   )r   r1   r2   r   r   r   r   Útest_custom_file_variable<   s    ÿ
-þz*ChainStructTests.test_custom_file_variablec                 C   sR   t | jjƒ}t| jjƒd }||jjd< | d¡ |   |d d jdd d¡ d S )	Nr*   r+   z CHAINSTRUCT.FILES.INSTRUCTIONS = {"outside", "CNAI"}
-CHAINSTRUCT.FILES:CREATE(CHAINSTRUCT.FILES.INSTRUCTIONS,DESKTOP.FOLDERS:CREATE("FolderNeeded"),"hello.txt")r,   r-   r   r   zoutside
-CNAIr.   )r   r1   r2   r   r   r   Útest_desktop_folder_aliasO   s    ÿþz*ChainStructTests.test_desktop_folder_aliasc                 C   sD   t | jjƒ}|  t¡ | d¡ W d   ƒ n1 s60    Y  d S )NúCHAINSTRUCT.UNKNOWN())r   r
-   r   ÚassertRaisesr   r0   )r   r1   r   r   r   Útest_invalid_language_call]   s    z+ChainStructTests.test_invalid_language_callc                 C   sÂ   t tƒ d¡}t | jjƒ|j }|j|jdddd t |ƒ t | jjƒd }|  |d  	¡ ¡ |  |d  	¡ ¡ |  
-|d   	¡ ¡ t t
-|ƒd ƒjdd}d	D ]}|  ||¡ q |  d
-|¡ d S )
-Nztest_custom.CHAINSTRUCTr   r   ZCHAINSTRUCT_COMMAND_DEMOzsample.txt.chainstruct.zipzsample.txt.chainstruct.encr   ú.log)
-zCHAINSTRUCT.FOLDERS:CREATEzCHAINSTRUCT.FILES:CREATEzCHAINSTRUCT.WAITzCHAINSTRUCT.COMPRESSzCHAINSTRUCT.DECOMPRESSzCHAINSTRUCT.ENCRYPTzCHAINSTRUCT.DENCRYPTzCHAINSTRUCT.DELETEzCHAINSTRUCT.RESTOREzCHAINSTRUCT.FULLYDELETEzScript completed successfully.)
-r   Ú__file__Z	with_namer
-   r   Ú
-write_textr   r    r$   r"   r!   ÚstrÚassertIn)r   ÚsourceÚscriptZdemoÚlogZ commandr   r   r   Ú-test_custom_script_runs_all_commands_and_logsb   s    z>ChainStructTests.test_custom_script_runs_all_commands_and_logsc                 C   s„   t | jjƒd }|jddd |  t¡ t|ƒ W d   ƒ n1 sF0    Y  t t |ƒd ƒjdd}|  	d|¡ |  	d |¡ d S )Nzinvalid.CHAINSTRUCTr7   r   r   r:   zScript failed.zUnknown CHAINSTRUCT command)
-r   r
-   r   r<   r8   r   r    r=   r   r>   )r   r@   rA   r   r   r   Útest_script_errors_are_logged}   s    &z.ChainStructTests.test_script_errors_are_loggedN)Ú__name__Ú
-__module__Ú__qualname__r   r   r   r%   r)   r3   r4   r5   r6   r9   rB   rC   r   r   r   r   r   	   s   r   Ú__main__)r
-   ZunittestÚ pathlibr   Z
-chainstructr   r   Zchainstruct_languager   r   r    ÚTestCaser   rD   Úmainr   r   r   r   Ú<module>   s    

@@ -1,0 +1,111 @@
+a
+    âÏk.  ã                   @   s¾   d dl Z d dlZd dlZd dlZd dlZd dlZd dlZ d dlZ d dl	Z d dl
+Z
+d dl
+mZ e 
+d¡ZdZdZG dd „ d eƒZdd	„ Zddd
+„Zdd„ Zdd„ Zdd„ Zdd„ Zddd„ZdS )é    N)ÚPathz
+\d+\.\d+\.\d+i  @é   c                   @   s   e Zd ZdS )ÚVersionUpdateErrorN)Ú__name__Ú
+__module__Ú__qualname__© r   r   ú[C:\Users\mario\OneDrive\Documents\desktop_new_extensions\CNAI\CHAINSTRUCT\version_update.pyr      s   r   c                 C   sž   i }|   ¡ D ].}d|vrq| dd¡\}}| ¡ || ¡ < q| d¡}|rTt |¡s\tdƒ‚| d¡}|srtdƒ‚| d d¡  ¡ } | d	vr’td
+ƒ‚| |d < |S )
+Nú:é   ÚVERz3VERSION must contain a numeric VER in X.Y.Z format.ÚGIT_LINKzVERSION is missing GIT_LINK.ÚVERSION_OUTDATEDÚ )ÚtrueÚfalsez'VERSION_OUTDATED must be true or false.)Ú
+splitlinesÚsplitÚstripÚgetÚVERSION_PATTERNÚ	fullmatchr   Úlower)ÚsourceÚmetadataÚlineÚkeyÚvalueÚ versionÚlinkZoutdated_valuer   r   r	   Úparse_version_metadata   s"    
+
+r    úapplication/vnd.github+jsonFc               
+   C   s  t jj| |ddœd}zBt jj|td}| td ¡}W d   ƒ n1 sL0    Y  W n¢ t j jy¶ } zB|rˆ|j	dkrˆW Y d }~d S t
+d |  d t
+|ƒ ƒ|‚W Y d }~nNd }~0  t j jt
+fyú } z&t
+d |  d t
+|ƒ ƒ|‚W Y d }~n
+d }~0 0 t|ƒtkrt
+d	ƒ‚|S )
+NzCHAINSTRUCT-Version-Checker)ZAcceptz
+User-Agent)Z headers)Ú timeoutr
+   i”  zCould not fetch z: z+Download exceeded the 100 MiB safety limit.)ÚurllibÚ requestZ RequestZ urlopenÚREQUEST_TIMEOUT_SECONDSÚreadÚMAX_DOWNLOAD_BYTESÚerrorZ	HTTPErrorÚcoder   ÚstrZURLErrorÚ OSErrorÚlen) ÚurlÚacceptÚallow_not_foundr$   ZresponseÚ payloadr(   r   r   r	   Ú	_read_url,   s$    þþ 0.0r1   c                 C   sŽ   t j | ¡}|jdks$|j ¡ dkr,tdƒ‚dd„ |j  d¡ 	d¡D ƒ}t
+|ƒd kr\tdƒ‚|d	  
+d
+¡rz|d	 d d
+… n|d	 }|d |fS )
+NÚhttpsz
+github.comz0GIT_LINK must be an HTTPS GitHub repository URL.c                 S   s   g | ]}|r|‘qS r   r   ©Ú.0Úpartr   r   r	   Ú
+<listcomp>F   ó    z&_github_repository.<locals>.<listcomp>ú/é   z4GIT_LINK must point directly to a GitHub repository.r
+   z.gitéüÿÿÿr   )r#   ÚparseÚurlparseÚschemeÚnetlocr   r   Úpathr   r   r,   Úendswith)r   ÚparsedÚpartsÚ
+repositoryr   r   r	   Ú_github_repositoryB   s    &rD   c                 C   s   t dd„ |  d¡D ƒƒS )Nc                 s   s   | ]}t |ƒV  qd S )N)Úintr3   r   r   r	   Ú	<genexpr>N   r7   z!_version_tuple.<locals>.<genexpr>Ú.)Útupler   )r   r   r   r	   Ú_version_tupleM   s    rI   c              
+   C   sè  |d }|  ¡  zòt t | ¡¡Î}| ¡ D ]´}||j   ¡ }||krX||jvrXt	dƒ‚| 
+¡ rp|j ddd q,|j
+j ddd | |¡F} | d¡}t
+ | |¡ W d   ƒ n1 s¸0    Y  W d   ƒ q,1 sÖ0    Y  q,W d   ƒ n1 sö0    Y  W n2 tjy4 }	 zt	dƒ|	‚W Y d }	~	n
+d }	~	0 0 t| ¡ ƒ}
+t|
+ƒd ks^|
+d  
+¡ sft	d	ƒ‚|
+d }
+|
+d
+ }| ¡ sˆt	d
+ƒ‚zt|jdd
+ƒ}
+W n0 tyÌ }	 zt	dƒ|	‚W Y d }	~	n
+d }	~	0 0 |
+d |krät	dƒ‚|
+S )NZdownloadz+Repository archive contains an unsafe path.T)Ú parentsÚexist_okÚwbz*GitHub returned an invalid update archive.r
+   r   z,Repository archive has an unexpected layout.Ú VERSIONz,Repository archive does not contain VERSION.úutf-8©Úencodingz&Repository VERSION is not valid UTF-8.r   z-Repository VERSION changed during the update.)ÚmkdirÚ zipfileÚ ZipFileÚioÚ BytesIOÚinfolistÚfilenameÚ resolverJ   r   Úis_dirÚparentÚopenÚshutilÚ
+copyfileobjÚ
+BadZipFileÚlistÚ iterdirr,   Ú is_filer    Ú	read_textÚUnicodeDecodeError)Ú
+archive_bytesZexpected_versionÚ
+destinationZ stagingÚ archiveÚentryÚtargetr   Úoutputr(   ÚrootsÚrepository_rootZremote_version_fileZremote_metadatar   r   r	   Ú_stage_repositoryQ   s@    l 
+
+ÿ rl   c                 C   sB   |   ¡ D ]4}||j }| ¡ r0tj||dd qt ||¡ qd S )NT)Ú
+dirs_exist_ok)r`   ÚnamerY   r\   ÚcopytreeÚcopy2)r   re   Úitemrh   r   r   r	   Ú_overlay_repositoryu   s
+    
+rr   c              
+   C   s~  t | ƒ ¡ } | d }zt|jddƒ}W n: ttfyb } ztdt |ƒ ƒ|‚W Y d }~n
+d }~0 0 t|d ƒ\}}d 	t
+j
+j|d dt
+j
+j|d d¡} z`t
+| d	 d
+d
+}|d u ræ|d d
+krÒtdd
+d tdƒ‚|rà| d¡ W dS t | d¡¡}	W n6 ttjfy. } ztdƒ|‚W Y d }~n
+d }~0 0 |	 d¡}
+t|
+t ƒrL|
+sTtdƒ‚|
+ ¡  d¡rp|
+dd … n|
+}
+t |
+¡sˆtdƒ‚|d d
+kp¨t|
+ƒt|d ƒk}|sÊ|rÆ| d|d ¡ dS tdd
+d td|
+ d
+d |rþ| d|d |
+¡ d 	| t
+j
+j|
+d d¡}
+t
+|
+dƒ}tjdd *}t||
+t |ƒƒ}t|| ƒ W d   ƒ n1 s^0    Y  |rz| d!|
+¡ d
+S )"NrM   rN   rO   zCould not read local VERSION: r
+   z"https://api.github.com/repos/{}/{}r   )Úsafez/releases/latestT)r/   r   r   zERROR, OUTDATED.)ÚflushzIVERSION_OUTDATED is true, but GitHub has no published release to install.z)No published GitHub release is available.Fz)GitHub returned invalid release metadata.Útag_namez(GitHub's latest release has no tag name.Úvr
+   z3Latest release tag must use X.Y.Z or vX.Y.Z format.r   zVersion %s is up to date.zUPDATING TO LATEST VERSION: z#Updating CHAINSTRUCT from %s to %s.z
+{}/zipball/{}r!   zchainstruct-update-)Úprefixz"Updated CHAINSTRUCT to version %s.) r   rX   r    rb   r+   rc   r   r*   rD   Úformatr#   r;   Úquoter1   ÚprintÚinfoÚjsonÚloadsÚdecodeÚJSONDecodeErrorr   Ú
+isinstancer   Ú
+startswithr   r   rI   Ú warningÚtempfileÚTemporaryDirectoryrl   rr   )Zproject_rootÚloggerZlocal_version_fileZlocal_metadatar(   ÚownerrC   Zapi_baseZrelease_payloadÚ releaseÚtagZremote_versionZoutdatedZ
+archive_urlrd   Z	temporaryrk   r   r   r	   Úcheck_and_update~   s|    
+ÿ(þþÿ
+ 
+ þþ
+ý*r‰   )r!   F)N)rT   r|   Ú loggingÚrer\   rƒ   Zurllib.errorr#   Úurllib.parseZurllib.requestrR   Ú pathlibr   Ú compiler   r'   r%   Ú	Exceptionr   r    r1   rD   rI   rl   rr   r‰   r   r   r   r	   Ú<module>   s*   
+
+
+$	

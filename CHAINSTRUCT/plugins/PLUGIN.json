@@ -1,0 +1,10 @@
+{
+  "name": "hello",
+  "version": "1.0.0",
+  "description": "A beginner-friendly CHAINSTRUCT plugin example.",
+  "entrypoint": "hello.CHAINSTRUCT",
+  "min_chainstruct_version": "1.0.0",
+  "permissions": [
+    "filesystem.write"
+  ]
+}

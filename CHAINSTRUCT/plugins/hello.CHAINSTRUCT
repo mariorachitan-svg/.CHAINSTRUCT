@@ -1,0 +1,4 @@
+PLUGIN.ARGS = {
+    ["MESSAGE"] = "Hello from your first CHAINSTRUCT plugin!"
+}
+CHAINSTRUCT.FILES:CREATE({PLUGIN.ARGS["MESSAGE"]},".","hello-plugin-output.txt")

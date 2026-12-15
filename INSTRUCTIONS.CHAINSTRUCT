@@ -1,0 +1,100 @@
+-- CHAINSTRUCT (CHCT) COMMAND REFERENCE
+-- Full beginner tutorial: CHAINSTRUCT/README.md
+-- Plugin author guide: CHAINSTRUCT/PLUGIN_GUIDE.md
+-- Save commands as plain text in a .CHAINSTRUCT file.
+-- Run: CHAINSTRUCT.cmd my_script.CHAINSTRUCT
+
+-- VERSION DECLARATION
+-- CHCT.VERSION = "1.0"
+-- Older scripts compatible with the current 1.x runtime remain supported.
+-- Scripts requiring a newer runtime or another major version fail clearly.
+
+-- VARIABLES AND TEXT
+-- CHCT.VARIABLES = {
+--     ["NAME"] = "Mario",
+--     ["LANGUAGE"] = "CHAINSTRUCT",
+--     ["COUNT"] = 3
+-- }
+-- CHCT:EDITVARIABLE("COUNT", 4)
+-- CHCT.PRINT("Welcome to " .. CHCT.VARIABLES.LANGUAGE)
+-- CHCT.PRINT(CHCT.INPUT("What is your name?"))
+-- CHCT.PRINT("Random number: " .. CHCT.RANDOM(1, 100))
+-- CHCT.WAIT(1)
+-- Calls and arguments can span multiple lines.
+
+-- FILES AND FOLDERS
+-- CHCT.FOLDERS:CREATE("reports", ".")
+-- CHCT.FILES.REPORT = {
+--     "First line",
+--     "Second line"
+-- }
+-- CHCT.FILES:CREATE(
+--     CHCT.FILES.REPORT,
+--     "reports",
+--     "notes.txt"
+-- )
+-- CHCT.PRINT(CHCT.FILES:READ("reports/notes.txt"))
+-- CHCT.DELETE("reports/notes.txt")
+-- CHCT.RESTORE("notes.txt")
+-- CHCT.COMPRESS("reports")
+-- CHCT.DECOMPRESS("reports.chainstruct.zip")
+-- CHCT.ENCRYPT("reports/notes.txt")
+-- CHCT.DENCRYPT("reports/notes.txt.chainstruct.enc")
+-- CHCT.FULLYDELETE("reports/notes.txt")
+-- FILES:CREATE takes TEXT, PARENT, NAME. Folder paths are parent-aware.
+-- System folder aliases include DESKTOP, DOCUMENTS, DOWNLOADS, PICTURES,
+-- MUSIC, and VIDEOS. The runner auto-confirms external access.
+-- DELETE uses .CHAINSTRUCT_BIN; FULLYDELETE removes the source after archiving.
+-- ENCRYPT/DENCRYPT use a legacy format; do not rely on it for sensitive data.
+
+-- MATH
+-- CHCT.PRINT(MATH.VARS.inf)
+-- CHCT.PRINT(MATH.VARS.log(100, 10))
+-- CHCT.PRINT(MATH.VARS.min(4, 2, 7))
+-- CHCT.PRINT(MATH.VARS.max({4, 2, 7}))
+
+-- SCREENS
+-- CHCT.SCREEN:CREATE("Welcome", "cover.png")
+-- CHCT.SCREEN:TEXT("Hello!")
+-- CHCT.SCREEN:IMAGE("picture.png")
+-- CHCT.SCREEN:ICON("app.ico")
+-- CHCT.SCREEN:INPUT("name")
+-- CHCT.SCREEN:BUTTON("Continue")
+-- CHCT.SCREEN:SHOW()
+
+-- PLUGINS
+-- CHCT.PLUGINS:LIST()
+-- CHCT.PLUGINS:INSTALL("https://github.com/owner/plugin-repository")
+-- CHCT.PLUGINS:LOAD("hello", {["MESSAGE"] = "Hello"})
+-- CHCT.PLUGINS:UPDATE("hello")
+-- CHCT.PLUGINS:UNINSTALL("hello")
+-- Marketplace plugins require PLUGIN.json metadata and compatible versions.
+-- Downloads do not execute automatically; the runner auto-confirms execution.
+-- Python plugins are not sandboxed and have full access to the Python process.
+-- See CHAINSTRUCT/PLUGIN_GUIDE.md for metadata, permissions, and examples.
+
+-- GENERAL GITHUB DOWNLOAD
+-- CHCT.IFGIT("https://github.com/owner/repository", "downloads")
+-- Downloads repository files only; downloaded code is never auto-executed.
+
+-- DEBUGGING
+-- The runner creates a .log file beside the script and reports source lines.
+-- CHAINSTRUCT.cmd my_script.CHAINSTRUCT --step
+-- CHAINSTRUCT.cmd my_script.CHAINSTRUCT --inspect-vars
+-- CHAINSTRUCT.cmd my_script.CHAINSTRUCT --debug
+-- Add --no-update to skip the update check.
+-- The runner auto-answers YES for destructive actions, overwrites, downloads,
+-- plugin execution, and external file access. Only run trusted scripts.
+
+-- no needed to do only capital
+-- chct:RunProgram(file)
+-- chct:StopProgram(runningfile)
+-- chct.Sounds:Play/Stop(musicorsound)
+
+-- And, also make a app that it can run on.
+
+-- Add:
+
+-- chct.ChangeName(file,name)
+-- chct.ChangeParent(file,parent)
+-- chct.RunBatCommand({command})
